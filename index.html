@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why People Enjoy Difficult Video Games</title>
+
+  <style>
+    :root {
+      --bg: #08090d;
+      --card: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f5;
+      --muted: #c9c9c9;
+      --line: rgba(255, 255, 255, 0.16);
+      --accent: #d7b46a;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, rgba(138, 78, 42, 0.35), transparent 30%),
+        linear-gradient(180deg, #050609 0%, #0d1017 55%, #050609 100%);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #f1d483, #d7b46a);
+      z-index: 1000;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      padding: 40px 22px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(6,8,12,.75) 65%, rgba(5,6,9,.95) 100%),
+        radial-gradient(circle at center, rgba(255,170,40,.18), transparent 40%),
+        url("images/banner-4.jpg") center/cover no-repeat;
+      transform: scale(1.03);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-family: Arial, sans-serif;
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      max-width: 980px;
+      font-size: clamp(2.5rem, 7.8vw, 6.4rem);
+      line-height: 0.95;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .student {
+      margin-top: 24px;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+    }
+
+    .scroll-hint {
+      margin-top: 72px;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      animation: float 1.6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    .story-section {
+      width: min(920px, calc(100% - 36px));
+      min-height: 68vh;
+      margin: 0 auto;
+      padding: 84px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .story-section.compact {
+      min-height: auto;
+    }
+
+    .story-section h2 {
+      color: var(--accent);
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.05;
+      margin: 0 0 30px;
+      text-wrap: balance;
+    }
+
+    .story-section h3 {
+      font-family: Arial, sans-serif;
+      font-size: 1.15rem;
+      line-height: 1.4;
+      margin: 38px 0 14px;
+      padding: 18px 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .story-section p {
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      margin: 0 0 24px;
+      color: #f0f0f0;
+    }
+
+    .story-section strong {
+      color: white;
+    }
+
+    .story-section em {
+      color: #f4d991;
+      font-style: italic;
+    }
+
+    .lede {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .9rem !important;
+    }
+
+    .banner-wrap {
+      width: min(1180px, calc(100% - 24px));
+      margin: 34px auto;
+      padding: 0 0 10px;
+    }
+
+    .banner {
+      position: relative;
+      height: min(42vw, 360px);
+      min-height: 220px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: var(--shadow);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.45) 100%);
+    }
+
+    .banner-label {
+      position: absolute;
+      z-index: 1;
+      left: 18px;
+      bottom: 16px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-size: .84rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: rgba(0,0,0,.55);
+      border: 1px solid rgba(255,255,255,.14);
+      color: white;
+      backdrop-filter: blur(6px);
+    }
+
+    a {
+      color: #f1d483;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(241, 212, 131, 0.55);
+    }
+
+    a:hover {
+      color: white;
+      border-bottom-color: white;
+    }
+
+    .works p {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(38px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      .story-section {
+        width: min(100% - 28px, 920px);
+        padding: 62px 0;
+        min-height: auto;
+      }
+
+      .story-section p {
+        font-size: 1.02rem;
+      }
+
+      .banner {
+        height: 48vw;
+        min-height: 190px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="hero reveal">
+    <div class="hero-inner">
+      <p class="eyebrow">English 102 Project</p>
+      <h1>Why People Enjoy Difficult Video Games: A Study of <em>Dark Souls III</em></h1>
+      <p class="student">Kenny Nsiesi • Annotated Bibliography</p>
+      <p class="scroll-hint">Scroll to read ↓</p>
+    </div>
+  </header>
+
+  <section class="story-section compact reveal">
+    <p class="lede">Annotated Bibliography</p>
+    <p><strong>Research Question:</strong> Why do players enjoy difficult video games like <em>Dark Souls III</em>, even when the game causes frustration, repeated failure, and stress?</p>
+  </section>
+
+  <section class="story-section reveal">
+    <h2>Project Introduction</h2>
+    <p>My research project is about why people enjoy difficult video games, especially <em>Dark Souls III</em>. At first, it seems strange that players would enjoy a game that makes them die many times, lose progress, and feel frustrated. However, my research shows that the difficulty is not only about punishment. In <em>Dark Souls III</em>, difficulty can create learning, motivation, satisfaction, and a strong feeling of accomplishment.</p>
+    <p>This topic matters because many players do not continue playing hard games only because they are “fun” in a simple way. They continue because the challenge gives meaning to the experience. When players defeat a boss after many attempts, they feel that their victory was earned. The sources in this bibliography explain this idea through game design, psychology, motivation, failure, flow, and player community.</p>
+  </section>
+
+  <section class="story-section reveal">
+    <h2>Source 1 — Background Source</h2>
+    <h3>Bandai Namco Entertainment. “<em>Dark Souls III</em> Official Website.”</h3>
+    <p>This official website gives background information about <em>Dark Souls III</em>, including the developer, publisher, platforms, and the main identity of the game. Bandai Namco presents <em>Dark Souls III</em> as part of a famous action role-playing game series known for its dark fantasy world, difficult combat, and rewarding gameplay. This source is useful because it helps introduce the game and explains how the publisher presents it to players.</p>
+    <p>This source is credible because it comes from the official publisher of the game. However, it is also promotional, so I would not use it as neutral proof that the game is meaningful or well-designed. I use it mainly for background information and context.</p>
+  </section>
+
+  <div class="banner-wrap reveal">
+    <div class="banner" style="background-image: url('images/banner-1.jpg');">
+      <div class="banner-label">Dark Souls III</div>
+    </div>
+  </div>
+
+  <section class="story-section reveal">
+    <h2>Source 2 — Failure and Why Players Keep Playing</h2>
+    <h3>Juul, Jesper. <em>The Art of Failure: An Essay on the Pain of Playing Video Games.</em></h3>
+    <p>Jesper Juul’s book is one of the most important sources for my project because it directly explains why people continue playing games even when failure feels bad. Juul argues that games create a special relationship with failure: players do not enjoy failing itself, but failure makes success feel more meaningful. The book explains that video games often make players fail, but that failure also motivates them to improve.</p>
+    <p>This connects strongly to <em>Dark Souls III</em> because the player dies many times, but each death can teach something. A player may lose to a boss again and again, but each attempt helps them understand timing, enemy attacks, stamina, healing, dodging, and strategy. This makes the final victory feel more powerful because the player knows they earned it.</p>
+    <p>This source is credible because Juul is a game studies scholar, and the book is published by MIT Press.</p>
+  </section>
+
+  <div class="banner-wrap reveal">
+    <div class="banner" style="background-image: url('images/banner-2.jpg');">
+      <div class="banner-label">Dark Souls III</div>
+    </div>
+  </div>
+
+  <section class="story-section reveal">
+    <h2>Source 3 — Motivation and Psychological Needs</h2>
+    <h3>Przybylski, Andrew K., C. Scott Rigby, and Richard M. Ryan. “A Motivational Model of Video Game Engagement.”</h3>
+    <p>This academic article explains why video games can be motivating. The authors use Self-Determination Theory to explain that games can satisfy three important psychological needs: competence, autonomy, and relatedness. Competence means feeling skilled, autonomy means feeling in control, and relatedness means feeling connected to others.</p>
+    <p>This source fits my project because <em>Dark Souls III</em> gives players all three of these experiences. Competence appears when players improve after many deaths. Autonomy appears because players choose their weapons, armor, builds, paths, and strategies. Relatedness appears through online messages, bloodstains, co-op, guides, Reddit discussions, and the larger Souls community.</p>
+    <p>This source is credible because it is an academic article written by researchers who study motivation and games. It gives my project a psychological explanation instead of only personal opinion.</p>
+  </section>
+
+  <div class="banner-wrap reveal">
+    <div class="banner" style="background-image: url('images/banner-3.webp');">
+      <div class="banner-label">Dark Souls III</div>
+    </div>
+  </div>
+
+  <section class="story-section reveal">
+    <h2>Source 4 — Self-Determination Theory</h2>
+    <h3>Ryan, Richard M., and Edward L. Deci. “Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being.”</h3>
+    <p>This source explains Self-Determination Theory in a broader psychological way. Ryan and Deci argue that people are more motivated when they experience autonomy, competence, and relatedness. This theory is important because it helps explain why people continue doing difficult activities when those activities make them feel growth, control, and connection.</p>
+    <p>For my project, this helps explain why <em>Dark Souls III</em> can be enjoyable even when it is hard. The game does not simply give easy rewards. Instead, it makes the player work for progress. When players improve, they feel competent. When they choose their own build and playstyle, they feel autonomous. When they share strategies or read messages from other players, they feel related to a larger community.</p>
+    <p>This source is credible because Ryan and Deci are the main creators of Self-Determination Theory, and their work is widely cited in psychology.</p>
+  </section>
+
+  <div class="banner-wrap reveal">
+    <div class="banner" style="background-image: url('images/banner-4.jpg');">
+      <div class="banner-label">Dark Souls III</div>
+    </div>
+  </div>
+
+  <section class="story-section reveal">
+    <h2>Source 5 — Flow and Challenge</h2>
+    <h3>Moneta, Giovanni B., and Mihaly Csikszentmihalyi. “The Effect of Perceived Challenges and Skills on the Quality of Subjective Experience.”</h3>
+    <p>This source is about flow, which means being deeply focused and absorbed in an activity. Flow often happens when the challenge is not too easy and not impossible, but balanced with the person’s skill. The article studies how perceived challenge and skill affect the quality of experience.</p>
+    <p>This idea is important for <em>Dark Souls III</em> because the game is difficult, but it is usually designed so that players can learn and improve. When a player fights a boss, they must focus on movement, timing, dodging, attacking, healing, and reading patterns. During these moments, the player can enter a flow state because the game demands full attention.</p>
+    <p>This source helps explain why difficult gameplay can become enjoyable. The difficulty becomes part of the immersion. Instead of feeling bored, the player feels alert, focused, and emotionally invested.</p>
+  </section>
+
+  <div class="banner-wrap reveal">
+    <div class="banner" style="background-image: url('images/banner-5.jpg');">
+      <div class="banner-label">Dark Souls III</div>
+    </div>
+  </div>
+
+  <section class="story-section reveal">
+    <h2>Source 6 — Player Experience Source</h2>
+    <h3>“<em>Dark Souls III</em> Is Brutally Hard, But You’ll Keep Playing Anyway.” <em>Wired.</em></h3>
+    <p>This article describes the experience of playing <em>Dark Souls III</em> and explains why players continue even after dying many times. The article presents the game as brutally difficult, but also rewarding and beautiful in its own way. It shows that the game’s difficulty is connected to exploration, atmosphere, mystery, and discovery.</p>
+    <p>This source is useful because it gives a real example of how <em>Dark Souls III</em> feels to players. It supports my idea that the game is not only hard for the sake of being hard. The challenge is connected to atmosphere, world-building, community, and emotional reward. The article also helps show how online messages and bloodstains make players feel less alone.</p>
+    <p>This source is credible as a popular media source because <em>Wired</em> is a known publication. However, it is not academic, so I would use it as a player-experience source, not as scientific proof.</p>
+  </section>
+
+  <div class="banner-wrap reveal">
+    <div class="banner" style="background-image: url('images/banner-6.webp');">
+      <div class="banner-label">Dark Souls III</div>
+    </div>
+  </div>
+
+  <section class="story-section reveal">
+    <h2>Source 7 — Soulslike Design and Fair Difficulty</h2>
+    <h3>Guzsvinecz, Tibor. “The Soulsification of Video Games.”</h3>
+    <p>This academic article explains how Soulslike games influenced the video game industry. Guzsvinecz explains that “Soulsification” refers to games adopting elements from FromSoftware’s Souls series, including challenging combat, complex level design, punishment, and player learning.</p>
+    <p>This source supports my project because it explains that Soulslike difficulty is connected to design. The challenge comes from enemy placement, boss patterns, combat rhythm, exploration, punishment, and player learning. This helps me argue that players enjoy <em>Dark Souls III</em> because the difficulty feels meaningful and structured. It is not only about dying; it is about understanding the rules and mastering them.</p>
+    <p>This source is credible because it is an academic source focused on game design and the influence of Soulslike games. It also connects <em>Dark Souls III</em> to a larger trend in the video game industry.</p>
+  </section>
+
+  <section class="story-section reveal">
+    <h2>Overall Connection Between the Sources</h2>
+    <p>All of these sources connect to one main idea: players enjoy <em>Dark Souls III</em> because the difficulty creates meaning. Source 2 explains why failure can be painful but important. Sources 3 and 4 explain motivation through competence, autonomy, and relatedness. Source 5 explains how challenge can create flow and deep focus. Source 6 gives an example of the emotional experience of playing <em>Dark Souls III</em>. Source 7 explains how Soulslike design turns difficulty into a structured and rewarding system.</p>
+    <p>Together, these sources show that players do not enjoy <em>Dark Souls III</em> only because it is hard. They enjoy it because the game makes failure useful, makes improvement visible, and makes victory feel earned.</p>
+  </section>
+
+  <section class="story-section reveal">
+    <h2>Final Thesis</h2>
+    <p>Players enjoy difficult video games like <em>Dark Souls III</em> because the challenge gives value to the experience. Repeated failure can be frustrating, but it also teaches players how to improve. Through competence, autonomy, relatedness, and flow, the game turns difficulty into motivation. This is why defeating a boss after many failed attempts can feel more satisfying than winning easily.</p>
+  </section>
+
+  <section class="story-section works reveal">
+    <h2>Works Cited</h2>
+
+    <p>Bandai Namco Entertainment. “<em>Dark Souls III</em> Official Website.” <em>Bandai Namco Entertainment</em>.<br>
+    Link: <a href="https://www.bandainamcoent.com/games/dark-souls-iii" target="_blank" rel="noopener noreferrer">https://www.bandainamcoent.com/games/dark-souls-iii</a></p>
+
+    <p>Juul, Jesper. <em>The Art of Failure: An Essay on the Pain of Playing Video Games</em>. MIT Press.<br>
+    Link: <a href="https://mitpress.mit.edu/9780262529952/the-art-of-failure/" target="_blank" rel="noopener noreferrer">https://mitpress.mit.edu/9780262529952/the-art-of-failure/</a></p>
+
+    <p>Przybylski, Andrew K., C. Scott Rigby, and Richard M. Ryan. “A Motivational Model of Video Game Engagement.” <em>Review of General Psychology</em>, 2010.<br>
+    Link: <a href="https://journals.sagepub.com/doi/10.1037/a0019440" target="_blank" rel="noopener noreferrer">https://journals.sagepub.com/doi/10.1037/a0019440</a></p>
+
+    <p>Ryan, Richard M., and Edward L. Deci. “Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being.” <em>American Psychologist</em>, 2000.<br>
+    Link: <a href="https://pubmed.ncbi.nlm.nih.gov/11392867/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/11392867/</a></p>
+
+    <p>Moneta, Giovanni B., and Mihaly Csikszentmihalyi. “The Effect of Perceived Challenges and Skills on the Quality of Subjective Experience.” <em>Journal of Personality</em>, 1996.<br>
+    Link: <a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6494.1996.tb00512.x" target="_blank" rel="noopener noreferrer">https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6494.1996.tb00512.x</a></p>
+
+    <p>“<em>Dark Souls III</em> Is Brutally Hard, But You’ll Keep Playing Anyway.” <em>Wired</em>, 2016.<br>
+    Link: <a href="https://www.wired.com/2016/04/dark-souls-iii-review/" target="_blank" rel="noopener noreferrer">https://www.wired.com/2016/04/dark-souls-iii-review/</a></p>
+
+    <p>Guzsvinecz, Tibor. “The Soulsification of Video Games.” <em>Multimedia Tools and Applications</em>, 2025.<br>
+    Link: <a href="https://link.springer.com/article/10.1007/s11042-024-19628-4" target="_blank" rel="noopener noreferrer">https://link.springer.com/article/10.1007/s11042-024-19628-4</a></p>
+  </section>
+
+  <script>
+    const revealElements = document.querySelectorAll(".reveal, .story-section h3, .story-section p, .banner");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealElements.forEach((element) => {
+      element.classList.add("reveal");
+      observer.observe(element);
+    });
+
+    const progress = document.getElementById("progress");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = pageHeight > 0 ? (scrollTop / pageHeight) * 100 : 0;
+      progress.style.width = percent + "%";
+    });
+  </script>
+</body>
+</html>
